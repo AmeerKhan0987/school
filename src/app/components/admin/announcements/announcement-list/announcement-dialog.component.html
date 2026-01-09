@@ -1,0 +1,51 @@
+<div class="announcement-dialog">
+  <h2 mat-dialog-title>{{readonly ? 'View Announcement' : data.announcement ? 'Edit Announcement' : 'Add New Announcement'}}</h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="announcementForm" *ngIf="!readonly">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title" placeholder="Enter announcement title">
+        <mat-error *ngIf="announcementForm.get('title')?.hasError('required')">
+          Title is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Content</mat-label>
+        <textarea matInput formControlName="content" placeholder="Enter announcement content" rows="6"></textarea>
+        <mat-error *ngIf="announcementForm.get('content')?.hasError('required')">
+          Content is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Target Audience</mat-label>
+        <mat-select formControlName="targetAudience">
+          <mat-option value="all">All</mat-option>
+          <mat-option value="students">Students</mat-option>
+          <mat-option value="teachers">Teachers</mat-option>
+          <mat-option value="parents">Parents</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+
+    <div *ngIf="readonly && data.announcement" class="announcement-view">
+      <h3>{{data.announcement.title}}</h3>
+      <p class="announcement-meta">
+        Posted on {{data.announcement.date | date:'medium'}} | 
+        Target: {{data.announcement.targetAudience | titlecase}}
+      </p>
+      <div class="announcement-content">
+        {{data.announcement.content}}
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" *ngIf="!readonly">
+      Save
+    </button>
+  </mat-dialog-actions>
+</div>

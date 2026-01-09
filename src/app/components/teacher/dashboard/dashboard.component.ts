@@ -17,8 +17,7 @@ import { MockDataService } from '../../../services/mock-data.service';
     MatCardModule,
     MatIconModule,
     MatButtonModule,
-    MatListModule,
-    StatCardComponent
+    MatListModule
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']

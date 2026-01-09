@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { StatCardComponent } from '../../shared/stat-card/stat-card.component';
 import { MockDataService } from '../../../services/mock-data.service';
 
 @Component({
@@ -18,7 +19,8 @@ import { MockDataService } from '../../../services/mock-data.service';
     MatIconModule,
     MatButtonModule,
     MatListModule,
-    MatProgressBarModule
+    MatProgressBarModule,
+    StatCardComponent
   ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
@@ -41,6 +43,27 @@ export class StudentDashboardComponent {
       this.studentData = student;
     }
 
+    getClassName(): string {
+    if (this.student.classId) {
+      const classes = this.mockDataService.getClasses();
+      const cls = classes.find((c: any) => c.id === this.student.classId);
+      return cls ? cls.name : 'N/A';
+    }
+    return 'N/A';
+  }
+
+  getSectionName(): string {
+    if (this.student.sectionId && this.student.classId) {
+      const classes = this.mockDataService.getClasses();
+      const cls = classes.find((c: any) => c.id === this.student.classId);
+      if (cls) {
+        const section = cls.sections.find((s: any) => s.id === this.student.sectionId);
+        return section ? section.name : 'N/A';
+      }
+    }
+    return 'N/A';
+  }
+}
     // Load attendance stats
     const attendance = this.mockDataService.getAttendance({ studentId: currentUser?.id });
     const totalDays = attendance.length;

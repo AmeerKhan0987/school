@@ -1,0 +1,119 @@
+.fees-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.summary-card {
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.fee-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .summary-text {
+    h3 {
+      margin: 0 0 4px 0;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    
+    p {
+      margin: 0;
+      color: #666;
+    }
+  }
+}
+
+.progress-section {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  
+  p {
+    margin: 0 0 8px 0;
+    color: #666;
+  }
+  
+  .progress-text {
+    display: block;
+    margin-top: 8px;
+    font-weight: 500;
+    color: #333;
+  }
+}
+
+.fees-list-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.fee-item {
+  border-bottom: 1px solid #eee;
+  height: auto !important;
+  padding: 16px 0 !important;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.fee-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  .fee-amount {
+    font-weight: bold;
+    color: #333;
+  }
+}
+
+.fee-dates {
+  color: #666;
+  font-size: 14px;
+}
+
+.fee-status {
+  margin-top: 8px;
+}
+
+.status-chip {
+  font-size: 12px;
+  height: 24px;
+}
+
+.no-fees {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}

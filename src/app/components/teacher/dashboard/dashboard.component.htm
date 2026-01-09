@@ -1,0 +1,140 @@
+<div class="teacher-dashboard">
+  <div class="dashboard-header">
+    <h1>Welcome, {{teacherData.firstName}}!</h1>
+    <p class="subtitle">Teacher Dashboard</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="stats-grid">
+    <app-stat-card
+      title="Today's Classes"
+      [value]="todayClasses.length"
+      icon="today"
+      color="primary">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Total Students"
+      value="45"
+      icon="people"
+      color="success">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Pending Assignments"
+      value="12"
+      icon="assignment"
+      color="warning">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Announcements"
+      value="3"
+      icon="announcement"
+      color="primary">
+    </app-stat-card>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="left-panel">
+      <!-- Today's Timetable -->
+      <mat-card class="timetable-card">
+        <mat-card-header>
+          <mat-card-title>Today's Timetable</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item *ngFor="let class of todayClasses" class="class-item">
+              <mat-icon matListIcon color="primary">schedule</mat-icon>
+              <div matLine class="class-time">{{class.time}}</div>
+              <div matLine class="class-subject">{{class.subject}}</div>
+              <div matLine class="class-details">{{class.class}} | {{class.room}}</div>
+            </mat-list-item>
+          </mat-list>
+          
+          <div class="no-classes" *ngIf="todayClasses.length === 0">
+            <mat-icon>event_busy</mat-icon>
+            <p>No classes scheduled for today</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Stats -->
+      <mat-card class="stats-card">
+        <mat-card-header>
+          <mat-card-title>Quick Statistics</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-stats">
+            <div class="stat-item">
+              <mat-icon>check_circle</mat-icon>
+              <span>Attendance marked today</span>
+              <strong>Yes</strong>
+            </div>
+            <div class="stat-item">
+              <mat-icon>assignment_turned_in</mat-icon>
+              <span>Assignments checked</span>
+              <strong>8/12</strong>
+            </div>
+            <div class="stat-item">
+              <mat-icon>grade</mat-icon>
+              <span>Marks entered this week</span>
+              <strong>25</strong>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="right-panel">
+      <!-- Recent Announcements -->
+      <mat-card class="announcements-card">
+        <mat-card-header>
+          <mat-card-title>Recent Announcements</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item *ngFor="let announcement of recentAnnouncements" class="announcement-item">
+              <mat-icon matListIcon>announcement</mat-icon>
+              <div matLine class="announcement-title">{{announcement.title}}</div>
+              <div matLine class="announcement-date">
+                {{announcement.date | date:'MMM dd, yyyy'}}
+              </div>
+            </mat-list-item>
+          </mat-list>
+          
+          <div class="view-all-link">
+            <a routerLink="/teacher/assignments">View All Announcements</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Actions -->
+      <mat-card class="quick-actions-card">
+        <mat-card-header>
+          <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions-grid">
+            <button mat-raised-button routerLink="/teacher/attendance">
+              <mat-icon>event_available</mat-icon>
+              Mark Attendance
+            </button>
+            <button mat-raised-button routerLink="/teacher/marks">
+              <mat-icon>grade</mat-icon>
+              Enter Marks
+            </button>
+            <button mat-raised-button routerLink="/teacher/assignments">
+              <mat-icon>assignment</mat-icon>
+              Assignments
+            </button>
+            <button mat-raised-button>
+              <mat-icon>people</mat-icon>
+              My Students
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="details-dialog">
+  <h2 mat-dialog-title>Assignment Details</h2>
+  
+  <mat-dialog-content>
+    <mat-card class="assignment-card">
+      <mat-card-header>
+        <mat-card-title>{{data.assignment.title}}</mat-card-title>
+        <mat-card-subtitle>{{data.assignment.subject}}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item>
+            <mat-icon matListIcon>description</mat-icon>
+            <div matLine><strong>Description:</strong></div>
+            <div matLine>{{data.assignment.description}}</div>
+          </mat-list-item>
+          
+          <mat-list-item>
+            <mat-icon matListIcon>calendar_today</mat-icon>
+            <div matLine><strong>Assigned Date:</strong></div>
+            <div matLine>{{data.assignment.assignedDate | date:'mediumDate'}}</div>
+          </mat-list-item>
+          
+          <mat-list-item>
+            <mat-icon matListIcon>schedule</mat-icon>
+            <div matLine><strong>Due Date:</strong></div>
+            <div matLine>{{data.assignment.dueDate | date:'mediumDate'}}</div>
+          </mat-list-item>
+          
+          <mat-list-item *ngIf="data.assignment.submittedDate">
+            <mat-icon matListIcon>check_circle</mat-icon>
+            <div matLine><strong>Submitted Date:</strong></div>
+            <div matLine>{{data.assignment.submittedDate | date:'mediumDate'}}</div>
+          </mat-list-item>
+          
+          <mat-list-item *ngIf="data.assignment.marks !== undefined">
+            <mat-icon matListIcon>grade</mat-icon>
+            <div matLine><strong>Marks Obtained:</strong></div>
+            <div matLine>{{data.assignment.marks}}/{{data.assignment.totalMarks}} 
+              ({{getPercentage()}}% - {{getGrade()}})
+            </div>
+            <mat-progress-bar 
+              mode="determinate" 
+              [value]="getPercentage()">
+            </mat-progress-bar>
+          </mat-list-item>
+          
+          <mat-list-item *ngIf="data.assignment.teacherFeedback">
+            <mat-icon matListIcon>comment</mat-icon>
+            <div matLine><strong>Teacher Feedback:</strong></div>
+            <div matLine>{{data.assignment.teacherFeedback}}</div>
+          </mat-list-item>
+          
+          <mat-list-item *ngIf="data.assignment.submittedFile">
+            <mat-icon matListIcon>attach_file</mat-icon>
+            <div matLine><strong>Submitted File:</strong></div>
+            <div matLine>{{data.assignment.submittedFile}}</div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Close</button>
+  </mat-dialog-actions>
+</div>

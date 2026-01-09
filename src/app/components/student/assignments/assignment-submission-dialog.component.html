@@ -1,0 +1,36 @@
+<div class="submission-dialog">
+  <h2 mat-dialog-title>Submit Assignment: {{data.assignment.title}}</h2>
+  
+  <mat-dialog-content>
+    <div class="assignment-info">
+      <p><strong>Subject:</strong> {{data.assignment.subject}}</p>
+      <p><strong>Due Date:</strong> {{data.assignment.dueDate | date:'mediumDate'}}</p>
+      <p><strong>Description:</strong> {{data.assignment.description}}</p>
+    </div>
+
+    <mat-card class="submission-area">
+      <mat-card-content>
+        <div class="file-upload">
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept=".pdf,.doc,.docx" hidden>
+          <button mat-raised-button color="primary" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon>
+            Choose File
+          </button>
+          <span class="file-name" *ngIf="selectedFile">{{selectedFile.name}}</span>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Additional Comments</mat-label>
+          <textarea matInput [(ngModel)]="comments" placeholder="Add any additional comments..." rows="4"></textarea>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!selectedFile">
+      Submit Assignment
+    </button>
+  </mat-dialog-actions>
+</div>

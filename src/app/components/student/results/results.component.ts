@@ -5,7 +5,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MockDataService } from '../../../../services/mock-data.service';
+import { MockDataService } from '../../../services/mock-data.service';
 
 interface Result {
   examName: string;

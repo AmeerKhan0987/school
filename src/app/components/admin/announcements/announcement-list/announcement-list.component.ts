@@ -9,7 +9,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
 import { MatChipsModule } from '@angular/material/chips';
-import { MockDataService } from '../../../../../services/mock-data.service';
+import { MockDataService } from '../../../../services/mock-data.service';
+import { MatSelectModule } from '@angular/material/select';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+
 
 interface Announcement {
   id: string;
@@ -178,8 +181,8 @@ export class AnnouncementDialogComponent {
 
   constructor(
     private fb: FormBuilder,
-    public dialogRef: any,
-    @Inject('data') public data: any
+    public dialogRef: MatDialogRef<YourDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.readonly = data.readonly || false;
     

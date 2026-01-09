@@ -1,0 +1,32 @@
+// Light Theme
+$light-theme: (
+  primary: #1976d2,
+  accent: #ff4081,
+  warn: #f44336,
+  background: #fafafa,
+  surface: #ffffff,
+  text: rgba(0, 0, 0, 0.87),
+  text-secondary: rgba(0, 0, 0, 0.54)
+);
+
+// Dark Theme
+$dark-theme: (
+  primary: #90caf9,
+  accent: #f48fb1,
+  warn: #ff5252,
+  background: #303030,
+  surface: #424242,
+  text: #ffffff,
+  text-secondary: rgba(255, 255, 255, 0.7)
+);
+
+// Theme Mixins
+@mixin apply-theme($theme) {
+  --primary-color: map-get($theme, primary);
+  --accent-color: map-get($theme, accent);
+  --warn-color: map-get($theme, warn);
+  --background-color: map-get($theme, background);
+  --surface-color: map-get($theme, surface);
+  --text-color: map-get($theme, text);
+  --text-secondary-color: map-get($theme, text-secondary);
+}

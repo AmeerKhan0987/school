@@ -1,0 +1,116 @@
+<div class="results-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>Exam Results</mat-card-title>
+      <mat-card-subtitle>View your exam performance and grades</mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <div class="results-summary">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="primary">assessment</mat-icon>
+          <div class="summary-text">
+            <h3>{{results.length}}</h3>
+            <p>Exams Appeared</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="accent">grade</mat-icon>
+          <div class="summary-text">
+            <h3>{{getAveragePercentage()}}%</h3>
+            <p>Average Percentage</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="warn">emoji_events</mat-icon>
+          <div class="summary-text">
+            <h3>{{getBestGrade()}}</h3>
+            <p>Best Grade</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="results-table-card">
+    <mat-card-header>
+      <mat-card-title>Detailed Results</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="results" class="full-width">
+        
+        <ng-container matColumnDef="exam">
+          <th mat-header-cell *matHeaderCellDef> Exam Name </th>
+          <td mat-cell *matCellDef="let result"> 
+            <div class="exam-info">
+              <strong>{{result.examName}}</strong>
+              <small>{{result.subject}}</small>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="subject">
+          <th mat-header-cell *matHeaderCellDef> Subject </th>
+          <td mat-cell *matCellDef="let result"> 
+            <mat-chip [color]="getGradeColor(result.grade)" class="subject-chip">
+              {{result.subject}}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="marks">
+          <th mat-header-cell *matHeaderCellDef> Marks </th>
+          <td mat-cell *matCellDef="let result"> 
+            <div class="marks-info">
+              <span>{{result.marksObtained}} / {{result.totalMarks}}</span>
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="(result.marksObtained / result.totalMarks) * 100">
+              </mat-progress-bar>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="percentage">
+          <th mat-header-cell *matHeaderCellDef> Percentage </th>
+          <td mat-cell *matCellDef="let result"> 
+            <strong>{{result.percentage}}%</strong>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="grade">
+          <th mat-header-cell *matHeaderCellDef> Grade </th>
+          <td mat-cell *matCellDef="let result"> 
+            <span class="grade-badge" [class]="'grade-' + result.grade.toLowerCase()">
+              {{result.grade}}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let result"> 
+            <mat-icon [style.color]="getStatusColor(result.status)">
+              {{getStatusIcon(result.status)}}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

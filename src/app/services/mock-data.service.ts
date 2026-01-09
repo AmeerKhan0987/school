@@ -5,6 +5,9 @@ import { Class, Section, Subject } from '../models/class.model';
 import { Attendance } from '../models/attendance.model';
 import { Exam, ExamResult } from '../models/exam.model';
 import { Fee } from '../models/fee.model';
+import { StudentCreate } from '../models/student.model';
+import { TeacherCreate } from '../models/teacher.model';
+
 
 @Injectable({
   providedIn: 'root'

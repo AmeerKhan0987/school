@@ -1,0 +1,32 @@
+.announcement-dialog {
+  .full-width {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  .announcement-view {
+    padding: 16px 0;
+    
+    h3 {
+      margin: 0 0 8px 0;
+      color: #333;
+    }
+    
+    .announcement-meta {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    
+    .announcement-content {
+      line-height: 1.6;
+      color: #333;
+      white-space: pre-wrap;
+    }
+  }
+}
+
+mat-dialog-actions {
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}

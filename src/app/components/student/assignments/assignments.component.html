@@ -1,0 +1,136 @@
+<div class="assignments-container">
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="accent">schedule</mat-icon>
+          <div class="summary-text">
+            <h3>{{upcomingAssignments.length}}</h3>
+            <p>Upcoming</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="primary">check_circle</mat-icon>
+          <div class="summary-text">
+            <h3>{{submittedAssignments.length}}</h3>
+            <p>Submitted</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="summary-card">
+      <mat-card-content>
+        <div class="summary-item">
+          <mat-icon color="success">grade</mat-icon>
+          <div class="summary-text">
+            <h3>{{gradedAssignments.length}}</h3>
+            <p>Graded</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Assignments Table -->
+  <mat-card class="assignments-table-card">
+    <mat-card-header>
+      <mat-card-title>All Assignments</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="assignments" class="full-width">
+        
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef> Assignment </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <div class="assignment-info">
+              <strong>{{assignment.title}}</strong>
+              <small>{{assignment.description | slice:0:50}}...</small>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="subject">
+          <th mat-header-cell *matHeaderCellDef> Subject </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <mat-chip [color]="getStatusColor(assignment.status)" class="subject-chip">
+              {{assignment.subject}}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="assignedDate">
+          <th mat-header-cell *matHeaderCellDef> Assigned </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <span class="date-text">{{assignment.assignedDate | date:'MMM dd'}}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="dueDate">
+          <th mat-header-cell *matHeaderCellDef> Due Date </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <div class="due-date-info">
+              <span class="date-text">{{assignment.dueDate | date:'MMM dd'}}</span>
+              <span class="days-remaining" [class.overdue]="isOverdue(assignment.dueDate)">
+                {{getDaysUntilDue(assignment.dueDate)}} days
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <mat-chip [color]="getStatusColor(assignment.status)" class="status-chip">
+              <mat-icon>{{getStatusIcon(assignment.status)}}</mat-icon>
+              {{assignment.status | titlecase}}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="marks">
+          <th mat-header-cell *matHeaderCellDef> Marks </th>
+          <td mat-cell *matCellDef="let assignment"> 
+            <div class="marks-info" *ngIf="assignment.status === 'graded'">
+              <span>{{assignment.marks}}/{{assignment.totalMarks}}</span>
+              <small>({{getGradePercentage(assignment.marks!, assignment.totalMarks!)}}%)</small>
+            </div>
+            <span *ngIf="assignment.status !== 'graded'">-</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let assignment">
+            <button mat-icon-button 
+                    (click)="viewSubmissionDetails(assignment)" 
+                    matTooltip="View Details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button 
+                    *ngIf="assignment.status === 'pending'"
+                    (click)="submitAssignment(assignment)" 
+                    matTooltip="Submit Assignment"
+                    color="primary">
+              <mat-icon>upload</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <div class="no-assignments" *ngIf="assignments.length === 0">
+        <mat-icon>assignment</mat-icon>
+        <p>No assignments available.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,25 @@
+<div class="app-container">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Global Loading Overlay -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <p>Loading...</p>
+  </div>
+</div>
+
+<!-- Global Toast Notifications -->
+<div class="toast-container">
+  <div *ngFor="let toast of toasts" 
+       class="toast" 
+       [class]="'toast-' + toast.type"
+       [@slideInOut]>
+    <mat-icon>{{getToastIcon(toast.type)}}</mat-icon>
+    <span>{{toast.message}}</span>
+    <button mat-icon-button (click)="removeToast(toast)">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>

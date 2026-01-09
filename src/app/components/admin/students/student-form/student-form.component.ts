@@ -10,9 +10,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MockDataService } from '../../../../../services/mock-data.service';
-import { Student, StudentCreate } from '../../../../../models/student.model';
-import { Class } from '../../../../../models/class.model';
+import { MockDataService } from '../../../../services/mock-data.service';
+import { Student, StudentCreate } from '../../../../models/student.model';
+import { Class } from '../../../../models/class.model';
 
 @Component({
   selector: 'app-student-form',

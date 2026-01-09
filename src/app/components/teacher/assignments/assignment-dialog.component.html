@@ -1,0 +1,66 @@
+<div class="assignment-dialog">
+  <h2 mat-dialog-title>{{data.assignment ? 'Edit Assignment' : 'Add New Assignment'}}</h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="assignmentForm">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Assignment Title</mat-label>
+        <input matInput formControlName="title" placeholder="Enter assignment title">
+        <mat-error *ngIf="assignmentForm.get('title')?.hasError('required')">
+          Title is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" placeholder="Enter assignment description" rows="4"></textarea>
+        <mat-error *ngIf="assignmentForm.get('description')?.hasError('required')">
+          Description is required
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Subject</mat-label>
+          <mat-select formControlName="subject">
+            <mat-option *ngFor="let subject of data.subjects" [value]="subject">
+              {{subject}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="assignmentForm.get('subject')?.hasError('required')">
+            Subject is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="form-field">
+          <mat-label>Class</mat-label>
+          <mat-select formControlName="className">
+            <mat-option *ngFor="let class of data.classes" [value]="class.name">
+              {{class.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="assignmentForm.get('className')?.hasError('required')">
+            Class is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Due Date</mat-label>
+        <input matInput [matDatepicker]="dueDatePicker" formControlName="dueDate">
+        <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #dueDatePicker></mat-datepicker>
+        <mat-error *ngIf="assignmentForm.get('dueDate')?.hasError('required')">
+          Due date is required
+        </mat-error>
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="onSave()" [disabled]="assignmentForm.invalid">
+      {{data.assignment ? 'Update' : 'Create'}}
+    </button>
+  </mat-dialog-actions>
+</div>

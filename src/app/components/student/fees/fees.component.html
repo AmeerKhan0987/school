@@ -1,0 +1,94 @@
+<div class="fees-container">
+  <mat-card class="summary-card">
+    <mat-card-header>
+      <mat-card-title>Fee Summary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="fee-summary-grid">
+        <div class="summary-item">
+          <mat-icon color="primary">account_balance</mat-icon>
+          <div class="summary-text">
+            <h3>${{feeSummary.totalFees}}</h3>
+            <p>Total Fees</p>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon color="accent">payment</mat-icon>
+          <div class="summary-text">
+            <h3>${{feeSummary.paidFees}}</h3>
+            <p>Paid Fees</p>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon color="warn">pending</mat-icon>
+          <div class="summary-text">
+            <h3>${{feeSummary.pendingFees}}</h3>
+            <p>Pending Fees</p>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon color="warn">warning</mat-icon>
+          <div class="summary-text">
+            <h3>${{feeSummary.overdueFees}}</h3>
+            <p>Overdue Fees</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="progress-section">
+        <p>Payment Progress</p>
+        <mat-progress-bar 
+          mode="determinate" 
+          [value]="feeSummary.paidPercentage">
+        </mat-progress-bar>
+        <span class="progress-text">{{feeSummary.paidPercentage}}% Paid</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="fees-list-card">
+    <mat-card-header>
+      <mat-card-title>Fee Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item *ngFor="let fee of fees" class="fee-item">
+          <mat-icon matListIcon [color]="getStatusColor(fee.status)">
+            {{getStatusIcon(fee.status)}}
+          </mat-icon>
+          
+          <div matLine class="fee-info">
+            <strong>{{fee.feeType | titlecase}}</strong>
+            <span class="fee-amount">${{fee.amount}}</span>
+          </div>
+          
+          <div matLine class="fee-dates">
+            <span>Due: {{fee.dueDate | date:'mediumDate'}}</span>
+            <span *ngIf="fee.paidDate">| Paid: {{fee.paidDate | date:'mediumDate'}}</span>
+          </div>
+          
+          <div matLine class="fee-status">
+            <mat-chip [color]="getStatusColor(fee.status)" class="status-chip">
+              {{fee.status | titlecase}}
+            </mat-chip>
+          </div>
+          
+          <button mat-raised-button 
+                  color="primary" 
+                  *ngIf="fee.status !== 'paid'"
+                  (click)="payFee(fee)">
+            Pay Now
+          </button>
+        </mat-list-item>
+      </mat-list>
+      
+      <div class="no-fees" *ngIf="fees.length === 0">
+        <mat-icon>receipt_long</mat-icon>
+        <p>No fee records found.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
