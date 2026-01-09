@@ -1,0 +1,84 @@
+<div class="class-list-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Class Management</mat-card-title>
+      <mat-card-subtitle>Manage all classes and sections</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="list-header">
+        <button mat-raised-button color="primary">
+          <mat-icon>add</mat-icon>
+          Add Class
+        </button>
+      </div>
+
+      <table mat-table [dataSource]="classes" class="full-width">
+        
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef> Class Name </th>
+          <td mat-cell *matCellDef="let element"> 
+            <div class="class-info">
+              <strong>{{element.name}}</strong>
+              <small>{{element.description}}</small>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef> Code </th>
+          <td mat-cell *matCellDef="let element"> 
+            <span class="class-code">{{element.code}}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="teacher">
+          <th mat-header-cell *matHeaderCellDef> Class Teacher </th>
+          <td mat-cell *matCellDef="let element"> {{element.teacherName}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="sections">
+          <th mat-header-cell *matHeaderCellDef> Sections </th>
+          <td mat-cell *matCellDef="let element"> 
+            <mat-chip-listbox>
+              <mat-chip *ngFor="let i of [].constructor(element.sectionsCount)" class="section-chip">
+                Section {{i + 1}}
+              </mat-chip>
+            </mat-chip-listbox>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="capacity">
+          <th mat-header-cell *matHeaderCellDef> Capacity </th>
+          <td mat-cell *matCellDef="let element"> 
+            <div class="capacity-info">
+              <span>{{element.studentsCount}} / {{element.capacity}}</span>
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="(element.studentsCount / element.capacity) * 100">
+              </mat-progress-bar>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button (click)="viewClass(element)" matTooltip="View">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button (click)="editClass(element)" matTooltip="Edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="deleteClass(element)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

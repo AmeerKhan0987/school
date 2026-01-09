@@ -1,0 +1,65 @@
+<div class="announcement-list-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Announcements & Notices</mat-card-title>
+      <mat-card-subtitle>Manage school announcements</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="list-header">
+        <button mat-raised-button color="primary" (click)="addAnnouncement()">
+          <mat-icon>add</mat-icon>
+          Post Announcement
+        </button>
+      </div>
+
+      <table mat-table [dataSource]="announcements" class="full-width">
+        
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef> Title </th>
+          <td mat-cell *matCellDef="let element"> 
+            <div class="announcement-title">{{element.title}}</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="content">
+          <th mat-header-cell *matHeaderCellDef> Content </th>
+          <td mat-cell *matCellDef="let element"> 
+            <div class="announcement-content">{{element.content | slice:0:100}}...</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef> Posted Date </th>
+          <td mat-cell *matCellDef="let element"> 
+            <div class="announcement-date">{{element.date | date:'medium'}}</div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="target">
+          <th mat-header-cell *matHeaderCellDef> Target </th>
+          <td mat-cell *matCellDef="let element"> 
+            <mat-chip-listbox>
+              <mat-chip class="target-chip">{{element.targetAudience}}</mat-chip>
+            </mat-chip-listbox>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button (click)="viewAnnouncement(element)" matTooltip="View">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button (click)="deleteAnnouncement(element)" matTooltip="Delete">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

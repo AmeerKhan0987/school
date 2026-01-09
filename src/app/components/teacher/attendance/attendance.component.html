@@ -1,0 +1,90 @@
+<div class="attendance-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Mark Attendance</mat-card-title>
+      <mat-card-subtitle>Mark daily attendance for your classes</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="attendanceForm" class="attendance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Class</mat-label>
+            <mat-select formControlName="classId" (selectionChange)="loadStudents()">
+              <mat-option value="">Select Class</mat-option>
+              <mat-option *ngFor="let class of classes" [value]="class.id">
+                {{class.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Section</mat-label>
+            <mat-select formControlName="sectionId" (selectionChange)="loadStudents()">
+              <mat-option value="">Select Section</mat-option>
+              <mat-option *ngFor="let section of sections" [value]="section.id">
+                {{section.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="form-field">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="datePicker" formControlName="date" (dateChange)="loadStudents()">
+            <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+            <mat-datepicker #datePicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </form>
+
+      <div class="attendance-actions" *ngIf="students.length > 0">
+        <button mat-raised-button color="primary" (click)="markAllPresent()">
+          <mat-icon>check_circle</mat-icon>
+          Mark All Present
+        </button>
+        <button mat-raised-button color="warn" (click)="markAllAbsent()">
+          <mat-icon>cancel</mat-icon>
+          Mark All Absent
+        </button>
+        <button mat-raised-button color="accent" (click)="saveAttendance()">
+          <mat-icon>save</mat-icon>
+          Save Attendance
+        </button>
+      </div>
+
+      <div class="students-table" *ngIf="students.length > 0">
+        <table mat-table [dataSource]="students">
+          
+          <ng-container matColumnDef="rollNumber">
+            <th mat-header-cell *matHeaderCellDef> Roll No </th>
+            <td mat-cell *matCellDef="let student"> {{student.rollNumber}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Student Name </th>
+            <td mat-cell *matCellDef="let student"> 
+              {{student.firstName}} {{student.lastName}}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="present">
+            <th mat-header-cell *matHeaderCellDef> Present </th>
+            <td mat-cell *matCellDef="let student"> 
+              <mat-checkbox [(ngModel)]="attendanceData[student.id]" 
+                           [ngModelOptions]="{standalone: true}">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <div class="no-students" *ngIf="students.length === 0 && attendanceForm.get('classId')?.value">
+        <mat-icon>people_outline</mat-icon>
+        <p>No students found for the selected class and section.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

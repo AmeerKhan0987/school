@@ -1,0 +1,96 @@
+<div class="attendance-container">
+  <div class="attendance-header">
+    <mat-card class="stats-card">
+      <mat-card-header>
+        <mat-card-title>Attendance Summary</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-icon present">
+              <mat-icon>event_available</mat-icon>
+            </div>
+            <div class="stat-text">
+              <h3>{{attendanceStats.presentDays}}</h3>
+              <p>Present Days</p>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon absent">
+              <mat-icon>event_busy</mat-icon>
+            </div>
+            <div class="stat-text">
+              <h3>{{attendanceStats.absentDays}}</h3>
+              <p>Absent Days</p>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon late">
+              <mat-icon>schedule</mat-icon>
+            </div>
+            <div class="stat-text">
+              <h3>{{attendanceStats.lateDays}}</h3>
+              <p>Late Days</p>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon percentage">
+              <mat-icon>assessment</mat-icon>
+            </div>
+            <div class="stat-text">
+              <h3>{{attendanceStats.attendancePercentage}}%</h3>
+              <p>Attendance Rate</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="attendance-content">
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Monthly Attendance Trend</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          <canvas baseChart
+                  [data]="attendanceChartData"
+                  [options]="attendanceChartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="recent-card">
+      <mat-card-header>
+        <mat-card-title>Recent Attendance Records</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let record of monthlyAttendance.slice(-5).reverse()">
+            <mat-icon matListIcon [style.color]="getStatusColor('present')">
+              {{getStatusIcon('present')}}
+            </mat-icon>
+            <div matLine>
+              <strong>{{record.month}}</strong>
+            </div>
+            <div matLine class="attendance-details">
+              Present: {{record.present}} days | Absent: {{record.absent}} days
+            </div>
+            <div matLine>
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="(record.present / (record.present + record.absent)) * 100">
+              </mat-progress-bar>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

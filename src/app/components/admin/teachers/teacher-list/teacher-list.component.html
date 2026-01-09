@@ -1,0 +1,25 @@
+<div class="teacher-list-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Teacher Management</mat-card-title>
+      <mat-card-subtitle>Manage all teachers in the school</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="list-header">
+        <button mat-raised-button color="primary" (click)="addTeacher()">
+          <mat-icon>add</mat-icon>
+          Add Teacher
+        </button>
+      </div>
+
+      <app-data-table
+        [columns]="columns"
+        [data]="teachers"
+        [actions]="actions"
+        [showPaginator]="true"
+        [pageSize]="10">
+      </app-data-table>
+    </mat-card-content>
+  </mat-card>
+</div>

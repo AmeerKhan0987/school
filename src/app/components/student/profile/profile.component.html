@@ -1,0 +1,177 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <mat-card class="profile-card">
+      <mat-card-content>
+        <div class="profile-header-content">
+          <div class="avatar-section">
+            <div class="avatar">
+              <mat-icon>person</mat-icon>
+            </div>
+            <div class="student-info">
+              <h2>{{student.firstName}} {{student.lastName}}</h2>
+              <p class="student-id">ID: {{student.id}}</p>
+              <p class="student-class">{{getClassName()}} - {{getSectionName()}}</p>
+            </div>
+          </div>
+          <button mat-raised-button color="primary">
+            <mat-icon>edit</mat-icon>
+            Edit Profile
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="profile-content">
+    <div class="left-panel">
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Personal Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListIcon>email</mat-icon>
+              <div matLine>
+                <strong>Email:</strong> {{student.email}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>phone</mat-icon>
+              <div matLine>
+                <strong>Phone:</strong> {{student.phone}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>calendar_today</mat-icon>
+              <div matLine>
+                <strong>Date of Birth:</strong> {{student.dateOfBirth | date:'mediumDate'}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>wc</mat-icon>
+              <div matLine>
+                <strong>Gender:</strong> {{student.gender | titlecase}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>home</mat-icon>
+              <div matLine>
+                <strong>Address:</strong> {{student.address}}
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Parent/Guardian Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListIcon>person</mat-icon>
+              <div matLine>
+                <strong>Name:</strong> {{student.parentName}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>phone</mat-icon>
+              <div matLine>
+                <strong>Phone:</strong> {{student.parentPhone}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>email</mat-icon>
+              <div matLine>
+                <strong>Email:</strong> {{student.parentEmail}}
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="right-panel">
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Academic Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item>
+              <mat-icon matListIcon>school</mat-icon>
+              <div matLine>
+                <strong>Class:</strong> {{getClassName()}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>class</mat-icon>
+              <div matLine>
+                <strong>Section:</strong> {{getSectionName()}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>confirmation_number</mat-icon>
+              <div matLine>
+                <strong>Roll Number:</strong> {{student.rollNumber}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>event</mat-icon>
+              <div matLine>
+                <strong>Admission Date:</strong> {{student.admissionDate | date:'mediumDate'}}
+              </div>
+            </mat-list-item>
+            
+            <mat-list-item>
+              <mat-icon matListIcon>flag</mat-icon>
+              <div matLine>
+                <strong>Status:</strong> 
+                <mat-chip [color]="student.status === 'active' ? 'primary' : 'warn'">
+                  {{student.status | titlecase}}
+                </mat-chip>
+              </div>
+            </mat-list-item>
+          </mat-list>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions">
+            <button mat-raised-button routerLink="/student/attendance">
+              <mat-icon>event_available</mat-icon>
+              View Attendance
+            </button>
+            <button mat-raised-button routerLink="/student/results">
+              <mat-icon>assessment</mat-icon>
+              View Results
+            </button>
+            <button mat-raised-button routerLink="/student/fees">
+              <mat-icon>payment</mat-icon>
+              Fee Status
+            </button>
+            <button mat-raised-button routerLink="/student/assignments">
+              <mat-icon>assignment</mat-icon>
+              Assignments
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+<div class="admin-dashboard">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Welcome to School ERP System</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="stats-grid">
+    <app-stat-card
+      title="Total Students"
+      [value]="stats.totalStudents"
+      icon="school"
+      color="primary">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Total Teachers"
+      [value]="stats.totalTeachers"
+      icon="person"
+      color="success">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Total Classes"
+      [value]="stats.totalClasses"
+      icon="class"
+      color="warning">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Attendance Rate"
+      [value]="stats.attendanceRate + '%'"
+      icon="event_available"
+      color="primary">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Total Revenue"
+      [value]="'$' + stats.totalRevenue.toLocaleString()"
+      icon="attach_money"
+      color="success">
+    </app-stat-card>
+    
+    <app-stat-card
+      title="Pending Fees"
+      [value]="'$' + stats.pendingFees.toLocaleString()"
+      icon="pending"
+      color="danger">
+    </app-stat-card>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="left-panel">
+      <!-- Attendance Chart -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>Attendance Trends</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart
+                    [data]="attendanceChartData"
+                    [options]="attendanceChartOptions"
+                    [type]="'line'">
+            </canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Fee Collection Overview -->
+      <mat-card class="fee-card">
+        <mat-card-header>
+          <mat-card-title>Fee Collection Overview</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="fee-stats">
+            <div class="fee-item">
+              <span class="fee-label">Collected</span>
+              <span class="fee-value success">${{stats.totalRevenue.toLocaleString()}}</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Pending</span>
+              <span class="fee-value warning">${{stats.pendingFees.toLocaleString()}}</span>
+            </div>
+            <div class="fee-item">
+              <span class="fee-label">Total Expected</span>
+              <span class="fee-value">${{(stats.totalRevenue + stats.pendingFees).toLocaleString()}}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="right-panel">
+      <!-- Recent Announcements -->
+      <mat-card class="announcements-card">
+        <mat-card-header>
+          <mat-card-title>Recent Announcements</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <mat-list>
+            <mat-list-item *ngFor="let announcement of recentAnnouncements" class="announcement-item">
+              <mat-icon matListIcon>announcement</mat-icon>
+              <div matLine class="announcement-title">{{announcement.title}}</div>
+              <div matLine class="announcement-date">
+                {{announcement.date | date:'MMM dd, yyyy'}}
+              </div>
+            </mat-list-item>
+          </mat-list>
+          
+          <div class="view-all-link">
+            <a routerLink="/admin/announcements">View All Announcements</a>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Actions -->
+      <mat-card class="quick-actions-card">
+        <mat-card-header>
+          <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions-grid">
+            <button mat-raised-button color="primary" routerLink="/admin/students/add">
+              <mat-icon>person_add</mat-icon>
+              Add Student
+            </button>
+            <button mat-raised-button color="primary" routerLink="/admin/teachers/add">
+              <mat-icon>person_add</mat-icon>
+              Add Teacher
+            </button>
+            <button mat-raised-button color="primary" routerLink="/admin/announcements">
+              <mat-icon>announcement</mat-icon>
+              Post Notice
+            </button>
+            <button mat-raised-button color="primary" routerLink="/admin/reports">
+              <mat-icon>assessment</mat-icon>
+              View Reports
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

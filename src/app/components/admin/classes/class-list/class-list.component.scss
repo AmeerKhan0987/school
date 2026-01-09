@@ -1,0 +1,53 @@
+.class-list-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.list-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.class-info {
+  display: flex;
+  flex-direction: column;
+  
+  small {
+    color: #666;
+    font-size: 12px;
+  }
+}
+
+.class-code {
+  background-color: #e3f2fd;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.section-chip {
+  font-size: 12px;
+  height: 24px;
+}
+
+.capacity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  span {
+    font-weight: 500;
+  }
+}
+
+mat-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}

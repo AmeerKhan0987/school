@@ -1,0 +1,108 @@
+.attendance-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.attendance-header {
+  margin-bottom: 20px;
+}
+
+.stats-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  mat-icon {
+    font-size: 30px;
+  }
+  
+  &.present {
+    background-color: #e8f5e8;
+    mat-icon { color: #4caf50; }
+  }
+  
+  &.absent {
+    background-color: #ffebee;
+    mat-icon { color: #f44336; }
+  }
+  
+  &.late {
+    background-color: #fff3e0;
+    mat-icon { color: #ff9800; }
+  }
+  
+  &.percentage {
+    background-color: #e3f2fd;
+    mat-icon { color: #2196f3; }
+  }
+}
+
+.stat-text {
+  h3 {
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    font-weight: bold;
+  }
+  
+  p {
+    margin: 0;
+    color: #666;
+  }
+}
+
+.attendance-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-card, .recent-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.chart-container {
+  height: 300px;
+  position: relative;
+}
+
+.attendance-details {
+  color: #666;
+  font-size: 14px;
+}
+
+mat-list-item {
+  border-bottom: 1px solid #eee;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}

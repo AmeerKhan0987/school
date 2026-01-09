@@ -1,0 +1,17 @@
+<mat-card class="stat-card">
+  <div class="stat-content">
+    <div class="stat-info">
+      <h3 class="stat-title">{{title}}</h3>
+      <div class="stat-value">{{value}}</div>
+      <div class="stat-trend" *ngIf="trend">
+        <mat-icon [class.up]="trend === 'up'" [class.down]="trend === 'down'">
+          trending_{{trend}}
+        </mat-icon>
+        <span>{{trendValue}}</span>
+      </div>
+    </div>
+    <div class="stat-icon" [class]="color">
+      <mat-icon>{{icon}}</mat-icon>
+    </div>
+  </div>
+</mat-card>
